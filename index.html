@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR Team - Secure Online Working Platform</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0f172a;margin:0;color:#1e293b}
+.top{background:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #0002;position:sticky;top:0;z-index:10}
+.logo{font-weight:800;font-size:20px}.logo span{color:#2563eb}
+.badge{background:#dcfce7;color:#15803d;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.lock{background:#fef3c7;color:#92400e;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.container{max-width:900px;margin:20px auto;padding:0 15px}
+.card{background:#fff;padding:22px;border-radius:16px;box-shadow:0 4px 20px #0001;margin-bottom:18px}
+h2{margin:0 0 8px}.sub{color:#64748b;font-size:14px;margin:0 0 15px}
+label{font-size:13px;font-weight:600;color:#334155}
+input,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;outline:none}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;font-size:14px}
+.green{background:#16a34a}.dark{background:#0f172a}.red{background:#dc2626}.outline{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.divider{height:1px;background:#e2e8f0;margin:18px 0}
+.member{border:1px solid #e2e8f0;padding:12px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.msg{background:#f8fafc;border-left:4px solid #2563eb;padding:12px;border-radius:10px;margin:8px 0}
+.taskBox{background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff;padding:18px;border-radius:14px}
+.hidden{display:none}.smallBtn{width:auto;padding:8px 14px;font-size:12px;margin:0}
+.flex{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:#f8fafc;border:1px solid #e2e8f0;padding:14px;border-radius:12px;text-align:center}
+.stat b{font-size:22px;display:block}.stat span{font-size:12px;color:#64748b}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">MR <span>TEAM</span></div><div style="display:flex;gap:8px"><span class="badge">● ONLINE</span><span class="lock">🔒 OWNER LOCKED</span></div></div>
+<div class="container">
+<div class="card" id="joinBox">
+<h2>Welcome to MR Team</h2>
+<p class="sub">Secure Professional Online Working Platform. One Task. Whole Team. Connected Together.</p>
+<div class="grid">
+<div><h3>Request to Join</h3><p class="sub">Enter your Gmail to send a join request.</p>
+<label>Full Name</label><input id="jName" placeholder="e.g. Malik Ishaq">
+<label>Gmail Address</label><input id="jGmail" placeholder="e.g. name@gmail.com">
+<button onclick="sendRequest()">Send Join Request</button>
+<p class="sub">No entry without Owner approval.</p></div>
+<div><h3>Member Login</h3><p class="sub">Already approved? Login with your Gmail.</p>
+<label>Approved Gmail</label><input id="lGmail" placeholder="Enter approved Gmail">
+<button class="green" onclick="login()">Login to Dashboard</button>
+<div class="divider"></div>
+<h3>Owner / Admin Login</h3>
+<label>Username</label><input id="aUser" placeholder="Owner Username">
+<label>Password - Only Owner Knows</label><input id="aPass" type="password" placeholder="Owner Password">
+<button class="dark" onclick="adminLogin()">Admin Login - Unlock Editing</button>
+<p class="sub">Owner: Malik / 1234 - Change this later only by you.</p></div>
+</div></div>
+<div class="card hidden" id="dashBox">
+<div style="display:flex;justify-content:space-between;align-items:center"><div><h2 id="welcome">Dashboard</h2><p class="sub" id="welcomeSub">You are connected with your team.</p></div><button class="red smallBtn" onclick="logout()">Logout</button></div>
+<div class="grid"><div class="stat"><b id="statMembers">0</b><span>Approved Members</span></div><div class="stat"><b>1</b><span>Active Task</span></div></div>
+<h3 style="margin-top:18px">📌 Today's Task - Whole Team Working Together</h3>
+<div id="taskArea"></div>
+<div id="ownerTaskBox" class="hidden">
+<label>Task Title - Only Owner Can Edit</label><input id="tTitle" placeholder="e.g. Create Marketing Poster">
+<label>Task Details - Who Will Do What?</label><textarea id="tDetail" rows="3" placeholder="Write full task details..."></textarea>
+<button onclick="saveTask()">Publish / Update Task</button>
+<button class="red" onclick="deleteTask()">Delete Task - Owner Only</button>
+</div>
+<h3 style="margin-top:18px">💬 Team Updates - Visible To Everyone</h3>
+<div id="msgArea"></div>
+<label>Write Your Update / Report a Mistake</label><input id="msgText" placeholder="e.g. I have completed my part...">
+<button class="green" onclick="sendMsg()">Send Update To Team</button>
+<p class="sub">Note: Members cannot edit or delete Task. Only Owner can edit.</p>
+</div>
+<div class="card hidden" id="adminBox">
+<h2>🔒 Admin Panel - Owner Only</h2><p class="sub">Only Owner can approve, remove members and edit settings.</p>
+<h3>Pending Requests</h3><div id="reqArea"></div>
+<h3>Approved Team Members</h3><div id="memberArea"></div>
+<h3>Change Owner Password - Only You</h3>
+<label>New Owner Password</label><input id="newPass" placeholder="Enter new password">
+<button class="dark" onclick="changePass()">Change Password</button>
+<button class="outline" onclick="closeAdmin()">Close Admin Panel</button>
+</div>
+<p style="text-align:center;color:#94a3b8;font-size:12px">© 2026 MR Team - Secure Online Working Platform. Owner Locked.</p>
+</div>
+<script>
+let OWNER = JSON.parse(localStorage.getItem('mr_owner') || '{"user":"Malik","pass":"1234"}');
+let db = JSON.parse(localStorage.getItem('mrteam_pro_lock') || '{"members":[],"requests":[],"task":null,"msgs":[]}');
+function save(){ localStorage.setItem('mrteam_pro_lock', JSON.stringify(db)); }
+let currentUser = localStorage.getItem('mr_current') || '';
+let isAdmin = localStorage.getItem('mr_admin') === 'yes';
+function sendRequest(){
+  let n=document.getElementById('jName').value.trim();
+  let g=document.getElementById('jGmail').value.trim().toLowerCase();
+  if(!n || !g.includes('@')){ alert('Please enter valid Name and Gmail'); return; }
+  if(db.members.find(m=>m.gmail===g)){ alert('Already approved. Please Login.'); return; }
+  if(db.requests.find(r=>r.gmail===g)){ alert('Request already sent.'); return; }
+  db.requests.push({name:n,gmail:g}); save(); alert('Request Sent! Wait for Owner approval.');
+}
+function login(){
+  let g=document.getElementById('lGmail').value.trim().toLowerCase();
+  let m=db.members.find(x=>x.gmail===g);
+  if(!m){ alert('Not approved yet.'); return; }
+  currentUser=m.name+' ('+m.gmail+')'; localStorage.setItem('mr_current',currentUser); showDash();
+}
+function adminLogin(){
+  let u=document.getElementById('aUser').value.trim();
+  let p=document.getElementById('aPass').value.trim();
+  let m=db.members.find(x=>x.name.toLowerCase()===u.toLowerCase() && x.isAdmin);
+  if((u===OWNER.user && p===OWNER.pass) || m){
+    isAdmin=true; localStorage.setItem('mr_admin','yes');
+    currentUser='Owner / Admin - '+u; localStorage.setItem('mr_current',currentUser);
+    showDash(); showAdmin(); alert('Owner Login Successful - Editing Unlocked');
+  } else alert('Wrong Username or Password - Only Owner Can Edit');
+}
+function showDash(){
+  document.getElementById('joinBox').classList.add('hidden');
+  document.getElementById('dashBox').classList.remove('hidden');
+  document.getElementById('welcome').innerText='Welcome, '+currentUser;
+  document.getElementById('welcomeSub').innerText=isAdmin?'Owner Mode: You can Edit Everything':'Member Mode: You can View Task & Send Updates Only - Editing Locked';
+  document.getElementById('statMembers').innerText=db.members.length;
+  if(isAdmin) document.getElementById('ownerTaskBox').classList.remove('hidden');
+  renderTask(); renderMsgs();
+}
+function renderTask(){
+  let a=document.getElementById('taskArea');
+  if(!db.task){ a.innerHTML='<p class="sub">No task yet. Owner will publish.</p>'; return; }
+  a.innerHTML='<div class="taskBox"><b style="font-size:18px">'+db.task.title+'</b><p>'+db.task.detail+'</p><span style="font-size:12px;opacity:.8">Status: Active • Locked - Only Owner Can Edit</span></div>';
+}
+function saveTask(){
+  if(!isAdmin){ alert('Locked! Only Owner can edit Task.'); return; }
+  let t=document.getElementById('tTitle').value.trim(); let d=document.getElementById('tDetail').value.trim();
+  if(!t){ alert('Enter Task Title'); return; }
+  db.task={title:t,detail:d}; save(); renderTask(); alert('Task Updated - Locked for Members');
+}
+function deleteTask(){
+  if(!isAdmin){ alert('Locked! Only Owner can delete.'); return; }
+  if(confirm('Delete this Task?')){ db.task=null; save(); renderTask(); }
+}
+function sendMsg(){
+  let txt=document.getElementById('msgText').value.trim();
+  if(!txt) return;
+  db.msgs.push({user:currentUser,text:txt,time:new Date().toLocaleString()}); save();
+  document.getElementById('msgText').value=''; renderMsgs();
+}
+function renderMsgs(){
+  let a=document.getElementById('msgArea');
+  if(db.msgs.length===0){ a.innerHTML='<p class="sub">No updates yet.</p>'; return; }
+  a.innerHTML=db.msgs.slice().reverse().map((m,idx)=>{
+    let realIdx = db.msgs.length-1-idx;
+    return '<div class="msg"><b>'+m.user+'</b><div>'+m.text+'</div><small style="color:#64748b">'+m.time+'</small>'+(isAdmin?'<br><button class="red smallBtn" onclick="delMsg('+realIdx+')">Delete - Owner Only</button>':'')+'</div>';
+  }).join('');
+}
+function delMsg(i){ if(!isAdmin) return; db.msgs.splice(i,1); save(); renderMsgs(); }
+function showAdmin(){
+  document.getElementById('adminBox').classList.remove('hidden');
+  document.getElementById('reqArea').innerHTML=db.requests.length===0?'<p class="sub">No pending requests.</p>':db.requests.map((r,i)=>'<div class="member"><div><b>'+r.name+'</b><br><small>'+r.gmail+'</small></div><div class="flex"><button class="green smallBtn" onclick="approve('+i+')">Approve</button><button class="red smallBtn" onclick="reject('+i+')">Reject</button></div></div>').join('');
+  document.getElementById('memberArea').innerHTML=db.members.length===0?'<p class="sub">No members yet.</p>':db.members.map((m,i)=>'<div class="member"><div><b>'+m.name+'</b><br><small>'+m.gmail+' '+(m.isAdmin?'- Admin':'')+'</small></div><div class="flex"><button class="dark smallBtn" onclick="makeAdmin('+i+')">Make Admin</button><button class="red smallBtn" onclick="removeMember('+i+')">Remove</button></div></div>').join('');
+}
+function approve(i){ let r=db.requests.splice(i,1)[0]; db.members.push({name:r.name,gmail:r.gmail,isAdmin:false}); save(); showDash(); showAdmin(); alert(r.name+' Approved!'); }
+function reject(i){ db.requests.splice(i,1); save(); showAdmin(); }
+function makeAdmin(i){ db.members[i].isAdmin=true; save(); showAdmin(); }
+function removeMember(i){ if(confirm('Remove this member?')){ db.members.splice(i,1); save(); showAdmin(); showDash(); } }
+function changePass(){
+  let np=document.getElementById('newPass').value.trim();
+  if(np.length<4){ alert('Password at least 4 letters'); return; }
+  OWNER.pass=np; localStorage.setItem('mr_owner', JSON.stringify(OWNER)); alert('Password Changed! New Password: '+np+' - Sirf tumhe pata hai.');
+}
+function closeAdmin(){ document.getElementById('adminBox').classList.add('hidden'); }
+function logout(){ localStorage.removeItem('mr_current'); localStorage.removeItem('mr_admin'); location.reload(); }
+if(currentUser) showDash();
+if(isAdmin) showAdmin();
+</script>
+</body>
+</html>
